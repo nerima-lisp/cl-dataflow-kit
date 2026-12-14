@@ -52,7 +52,7 @@
     # needs its ASDF source tree (packages.cl-weave) -- both are packages
     # outputs, so only a flake input provides them.
     cl-weave = {
-      url = "github:nerima-lisp/cl-weave/v1.3.0";
+      url = "github:nerima-lisp/cl-weave/v1.7.0";
       inputs.nixpkgs.follows = "nixpkgs";
       # cl-weave declares `github:takeokunn/paredit-cli` with no tag, so
       # without this override our lock would carry an untagged reference to a
@@ -94,7 +94,7 @@
       flake = false;
     };
     cl-date-kit = {
-      url = "github:nerima-lisp/cl-date-kit/v1.0.0";
+      url = "github:nerima-lisp/cl-date-kit/v1.2.0";
       flake = false;
     };
     cl-host-kit = {
