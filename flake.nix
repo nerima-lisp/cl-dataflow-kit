@@ -49,7 +49,7 @@
     # .asd at the repository root, and upstream ships Linux-only per-system
     # packages, so there is nothing to gain from evaluating its flake.
     cl-prolog-kit = {
-      url = "github:nerima-lisp/cl-prolog-kit/v1.5.0";
+      url = "github:nerima-lisp/cl-prolog-kit/v1.7.0";
       flake = false;
     };
 
@@ -70,7 +70,7 @@
     # paredit-cli stays `flake = true`: checks.paredit-lint calls its
     # `lib.<system>.mkLintCheck`, which is a flake output.
     paredit-cli = {
-      url = "github:nerima-lisp/paredit-cli/v1.5.0";
+      url = "github:nerima-lisp/paredit-cli/v1.7.5";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.treefmt-nix.follows = "treefmt-nix";
     };
@@ -79,7 +79,7 @@
     # example scripts as subprocesses through cl-process-kit. Its .asd sits at
     # the repository root, so the source tree is directly usable.
     cl-process-kit = {
-      url = "github:nerima-lisp/cl-process-kit/v3.2.0";
+      url = "github:nerima-lisp/cl-process-kit/v3.4.4";
       flake = false;
     };
 
@@ -104,11 +104,11 @@
       flake = false;
     };
     cl-host-kit = {
-      url = "github:nerima-lisp/cl-host-kit/v0.3.1";
+      url = "github:nerima-lisp/cl-host-kit/v0.4.0";
       flake = false;
     };
     cl-codec-kit = {
-      url = "github:nerima-lisp/cl-codec-kit/v0.5.0";
+      url = "github:nerima-lisp/cl-codec-kit/v0.6.0";
       flake = false;
     };
 
@@ -123,7 +123,7 @@
     # v0.6.1 adds a cl-boundary-kit dependency in its ASDF metadata, so the
     # sibling lispDerivation graph below must expose that edge explicitly.
     cl-concurrent-kit = {
-      url = "github:nerima-lisp/cl-concurrent-kit/v0.6.1";
+      url = "github:nerima-lisp/cl-concurrent-kit/v0.8.0";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.treefmt-nix.follows = "treefmt-nix";
     };
