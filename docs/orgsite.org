@@ -1,0 +1,26 @@
+#+TITLE: cl-dataflow-kit
+#+DESCRIPTION: Composable computation graphs, pipelines, event-driven workflows, state machines, and effect boundaries for Common Lisp.
+#+SITE_URL: https://nerima-lisp.github.io/cl-dataflow-kit/
+#+REPO_URL: https://github.com/nerima-lisp/cl-dataflow-kit
+
+- [[file:src/index.org][Home]]
+- [[file:src/getting-started.org][Getting Started]]
+- Guide
+  - [[file:src/guide/core-concepts.org][Core Concepts]]
+  - [[file:src/guide/graphs.org][Graphs]]
+  - [[file:src/guide/graph-algorithms.org][Graph Algorithms]]
+  - [[file:src/guide/graph-analysis.org][Graph Analysis]]
+  - [[file:src/guide/pipelines.org][Pipelines and Workflows]]
+  - [[file:src/guide/state-machines.org][State Machines]]
+  - [[file:src/guide/state-machine-analysis.org][State Machine Analysis]]
+  - [[file:src/guide/events-and-effects.org][Events and Effects]]
+  - [[file:src/guide/streams.org][Streams (Pull)]]
+  - [[file:src/guide/reactive.org][Reactive Subjects (Push)]]
+  - [[file:src/guide/combinators.org][Combinators and Resilience]]
+  - [[file:src/guide/observability.org][Observability and Serialization]]
+  - [[file:src/guide/examples.org][Examples]]
+- Reference
+  - [[file:src/reference/api.org][API]]
+  - [[file:src/reference/architecture.org][Architecture]]
+- Project
+  - [[file:src/project/development.org][Development]]

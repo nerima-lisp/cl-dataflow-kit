@@ -1,0 +1,39 @@
+#+TITLE: cl-dataflow-kit
+=cl-dataflow-kit= is a Common Lisp library for composable computation graphs: pipelines, event-driven workflows, guarded state machines, effect boundaries, lazy streams, and their push-based reactive dual. It targets SBCL, keeps its entire public surface behind a single package, and takes two runtime dependencies — [[https://nerima-lisp.github.io/cl-prolog-kit/][=cl-prolog-kit=]], which backs the graph edge relation, and [[https://github.com/nerima-lisp/cl-concurrent-kit][=cl-concurrent-kit=]], which backs parallel pipeline execution. Pipelines execute graph-ordered stages, carry a context, record a trace, and can advance a state machine.
+
+#+begin_src lisp
+(asdf:load-system "cl-dataflow-kit")
+
+(cl-dataflow-kit:run-pipeline *pipeline* :input 10)
+;; => 22
+#+end_src
+
+* Where to go next
+*New here?* [[file:getting-started.org][Getting Started]] → [[file:guide/core-concepts.org][Core Concepts]]. Those three pages get you from an empty REPL to a running pipeline, plus the vocabulary the rest of the site assumes.
+
+*Building graphs.* [[file:guide/graphs.org][Graphs]] covers construction, validation, mutation, and export; [[file:guide/graph-algorithms.org][Graph Algorithms]] and [[file:guide/graph-analysis.org][Graph Analysis]] cover the thirty or so analyses on top — connectivity, centrality, criticality, flow, and weighted shortest paths.
+
+*Running work through them.* [[file:guide/pipelines.org][Pipelines and Workflows]] for sequential, branching, and fixpoint execution; [[file:guide/state-machines.org][State Machines]] for guarded transitions; [[file:guide/events-and-effects.org][Events and Effects]] for the boundaries that let one workflow drive another.
+
+*Processing sequences.* [[file:guide/streams.org][Streams (Pull)]] is a lazy transducer layer, [[file:guide/reactive.org][Reactive Subjects (Push)]] is its producer-driven dual, and [[file:guide/combinators.org][Combinators and Resilience]] adds retry, fallback, memoization, and contracts around handlers. [[file:guide/observability.org][Observability and Serialization]] covers rendering and round-tripping what ran.
+
+*Looking something up.* [[file:reference/api.org][Public API Reference]] lists every exported symbol. [[file:reference/architecture.org][Architecture]] explains how the runtime is split and carries the feature-by-feature status table. [[file:project/development.org][Development]] has the build, test, and coverage commands.
+
+* Design non-goals
+=cl-dataflow-kit= is intentionally not:
+
+- a CLI framework
+- parser combinators
+- terminal or TTY handling
+- a Prolog engine
+- an HTTP server
+- a database adapter
+- a distributed execution runtime
+- an async runtime
+- a large dependency injection framework
+- a generic utility package
+
+* Project
+Contribution guidelines, the security policy, and the code of conduct are org-wide and live in [[https://github.com/nerima-lisp/.github][nerima-lisp/.github]].
+
+MIT licensed — see [[https://github.com/nerima-lisp/cl-dataflow-kit/blob/main/LICENSE][LICENSE]].

@@ -20,7 +20,7 @@ helpers, all behind a single public package."
   :source-control (:git "https://github.com/nerima-lisp/cl-dataflow-kit.git")
   ;; cl-prolog-kit backs the graph edge relation (src/graph-runtime-prolog.lisp).
   ;; cl-concurrent-kit backs RUN-PIPELINE's :PARALLEL mode
-  ;; (src/pipeline-parallel.lisp). Both are L1/L2 per DEPENDENCY_POLICY.md;
+  ;; (src/pipeline-parallel.lisp). Both are L1/L2 per DEPENDENCY_POLICY.org;
   ;; cl-dataflow-kit (L3, domain) depending on either is within policy (deps only
   ;; go to the same layer or below), and depth stays at 1 for both -- neither
   ;; pulls in a further org-internal dependency of its own.

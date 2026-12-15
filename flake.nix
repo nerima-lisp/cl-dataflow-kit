@@ -6,7 +6,7 @@
   # upstream push to main breaks this repo's CI without warning.
   #
   # Siblings are pulled with `flake = false` wherever only their source tree is
-  # needed, per DEPENDENCY_POLICY.md. A `flake = true` sibling drags its entire
+  # needed, per DEPENDENCY_POLICY.org. A `flake = true` sibling drags its entire
   # transitive input graph into flake.lock: this file used to declare 6 siblings
   # and produce a 78-node lock, holding 16 copies of cl-weave and 13 each of
   # paredit-cli, rust-overlay and treefmt-nix. `inputs.nixpkgs.follows` does not
@@ -31,9 +31,15 @@
     # three-times-duplicated CL_SOURCE_REGISTRY string concatenation across
     # `checks`/`apps`/`devShells`.
     cl-nix-forge = {
-      url = "github:nerima-lisp/cl-nix-forge/v0.5.0";
+      url = "github:nerima-lisp/cl-nix-forge/v0.8.0";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.treefmt-nix.follows = "treefmt-nix";
+      inputs.orgsite.follows = "orgsite";
+    };
+
+    orgsite = {
+      url = "github:nerima-lisp/orgsite/v0.1.0";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # cl-prolog-kit backs the graph edge relation. Only its source tree is used
@@ -129,6 +135,7 @@
       nixpkgs,
       treefmt-nix,
       cl-nix-forge,
+      orgsite,
       cl-prolog-kit,
       cl-weave,
       paredit-cli,
@@ -146,7 +153,7 @@
       # -- comes from this one list, so leaving aarch64-darwin out takes `nix
       # build` and `nix develop` off the development machine as well. That trade
       # was made on 2026-08-01 and reverted on 2026-08-02; aarch64-darwin carries
-      # no CI gate, which PACKAGE_STANDARD.md's "systems" section accepts
+      # no CI gate, which PACKAGE_STANDARD.org's "systems" section accepts
       # explicitly. aarch64-linux and x86_64-darwin are nobody's verification and
       # are not declared.
       systems = [
@@ -343,23 +350,13 @@
         {
           default = cl-dataflow-kit-drv;
 
-          # Rooted at the repository, not at ./docs, so `mkdocsYmlName` below
-          # keeps its repository-relative spelling. The fileset used to carry
-          # ./CHANGELOG.md as well, because docs/src/changelog.md was a
-          # `--8<-- "CHANGELOG.md"` snippet include; both the file and the
-          # include went away on 2026-08-01, when the GitHub Release
-          # description became the org's only canonical history.
-          docs = cl.mkDocsSite {
-            root = ./.;
-            fileset = pkgs.lib.fileset.unions [
-              ./docs/mkdocs.yml
-              ./docs/src
-            ];
-            mkdocsYmlName = "docs/mkdocs.yml";
+          docs = cl.mkOrgsiteDocs {
+            root = ./docs;
+            orgsite = orgsite.packages.${pkgs.stdenv.hostPlatform.system}.default;
             pname = "cl-dataflow-kit-docs";
             inherit version;
             meta = {
-              description = "Rendered MkDocs (Material) documentation for cl-dataflow-kit";
+              description = "Documentation for cl-dataflow-kit";
               homepage = "https://github.com/nerima-lisp/cl-dataflow-kit";
               license = pkgs.lib.licenses.mit;
             };
@@ -470,7 +467,7 @@
           # convention someone has to remember to run.
           formatting = treefmtEval.${system}.config.build.check self;
 
-          # packages.docs runs `mkdocs build --strict`, so a broken link or a
+          # packages.docs runs orgsite, so a broken link or a
           # page missing from the nav fails here. Without this the docs are
           # only ever built by docs.yml, which runs after the merge to main,
           # so such a break surfaces as a failed deploy rather than a failed
